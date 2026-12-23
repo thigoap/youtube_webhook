@@ -11,9 +11,9 @@ jobs:
     steps:
       - name: Inscrever canal UCZVYvgAQuxlazqWxprOfEAw no Hub
         run: |
-          curl -X POST "https://appspot.com" \
+          curl -X POST "https://pubsubhubbub.appspot.com/subscribe" \
             -H "Content-Type: application/x-www-form-urlencoded" \
             -d "hub.callback=${{ secrets.VERCEL_WEBHOOK_URL }}" \
-            -d "hub.topic=https://www.youtube.com/channel/UCZVYvgAQuxlazqWxprOfEAw" \
+            -d "hub.topic=https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCZVYvgAQuxlazqWxprOfEAw" \
             -d "hub.verify=async" \
             -d "hub.mode=subscribe"
