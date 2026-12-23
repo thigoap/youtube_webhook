@@ -8,20 +8,19 @@
  *   YOUTUBE_API_KEY     (optional but recommended) - YouTube Data API v3 key
  *   YOUTUBE_CHANNEL_ID  (required) - Channel ID (starts with UC...)
  *   YOUTUBE_CHANNEL_URL (optional) - Public channel URL for display/fallback
- *
- * Usage:
- *   node scripts/fetch-youtube.js
- *
- * This script is safe to run in CI (GitHub Actions). It never prints secrets.
+ *   VIDEO_ID            (optional) - Specific Video ID passed from webhook
  */
 
 const fs = require("fs");
 const path = require("path");
 const https = require("https");
-const { loadEnvFile } = require("process");
 
 if (!process.env.GITHUB_ACTIONS) {
-  process.loadEnvFile(path.join(__dirname, "..", ".env"));
+  try {
+    process.loadEnvFile(path.join(__dirname, "..", ".env"));
+  } catch {
+    // Ignore if .env does not exist locally
+  }
 }
 
 const ROOT = path.resolve(__dirname, "..");
@@ -29,6 +28,7 @@ const OUT_FILE = path.join(ROOT, "src", "_data", "youtube.json");
 
 const API_KEY = process.env.YOUTUBE_API_KEY || "";
 const CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID || "";
+const TARGET_VIDEO_ID = (process.env.VIDEO_ID || "").trim();
 const CHANNEL_URL =
   process.env.YOUTUBE_CHANNEL_URL ||
   (CHANNEL_ID ? `https://www.youtube.com/channel/${CHANNEL_ID}` : "https://www.youtube.com/");
@@ -104,23 +104,32 @@ function pickThumb(thumbnails, videoId) {
 
 async function fetchViaApi() {
   if (!API_KEY) throw new Error("YOUTUBE_API_KEY not set");
-  if (!CHANNEL_ID) throw new Error("YOUTUBE_CHANNEL_ID not set");
 
-  const searchUrl =
-    "https://www.googleapis.com/youtube/v3/search" +
-    `?key=${encodeURIComponent(API_KEY)}` +
-    `&channelId=${encodeURIComponent(CHANNEL_ID)}` +
-    "&part=snippet,id&order=date&maxResults=1&type=video";
+  let videoId = TARGET_VIDEO_ID;
+  let fallbackSnippet = {};
 
-  log("Fetching latest video via YouTube Data API...");
-  const search = await getJson(searchUrl);
-  const item = search.items && search.items[0];
-  if (!item || !item.id || !item.id.videoId) {
-    throw new Error("No video found in API response.");
+  // Only call the search endpoint if no VIDEO_ID was passed from the webhook
+  if (!videoId) {
+    if (!CHANNEL_ID) throw new Error("YOUTUBE_CHANNEL_ID not set");
+    const searchUrl =
+      "https://www.googleapis.com/youtube/v3/search" +
+      `?key=${encodeURIComponent(API_KEY)}` +
+      `&channelId=${encodeURIComponent(CHANNEL_ID)}` +
+      "&part=snippet,id&order=date&maxResults=1&type=video";
+
+    log("Fetching latest video ID via YouTube Data API search...");
+    const search = await getJson(searchUrl);
+    const item = search.items && search.items[0];
+    if (!item || !item.id || !item.id.videoId) {
+      throw new Error("No video found in API response.");
+    }
+    videoId = item.id.videoId;
+    fallbackSnippet = item.snippet || {};
+  } else {
+    log(`Fetching metadata for webhook VIDEO_ID: ${videoId}`);
   }
 
-  const videoId = item.id.videoId;
-  // Fetch full snippet for better thumbnail/description
+  // Fetch full snippet directly using videoId (fast, uncached, and saves 100 search quota units)
   const videosUrl =
     "https://www.googleapis.com/youtube/v3/videos" +
     `?key=${encodeURIComponent(API_KEY)}` +
@@ -129,7 +138,11 @@ async function fetchViaApi() {
 
   const videos = await getJson(videosUrl);
   const v = videos.items && videos.items[0];
-  const snippet = (v && v.snippet) || item.snippet || {};
+  if (!v && TARGET_VIDEO_ID) {
+    throw new Error(`Video ID ${videoId} not found via YouTube API.`);
+  }
+
+  const snippet = (v && v.snippet) || fallbackSnippet;
 
   return {
     videoId,
@@ -148,9 +161,15 @@ async function fetchViaFeed() {
   log("Fetching latest video via public RSS feed (fallback)...");
   const xml = await getText(feedUrl);
 
-  const entryMatch = xml.match(/<entry>([\s\S]*?)<\/entry>/);
-  if (!entryMatch) throw new Error("No <entry> found in feed.");
-  const entry = entryMatch[1];
+  // If TARGET_VIDEO_ID is provided, try to match that specific <entry> first
+  const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => m[1]);
+  if (entries.length === 0) throw new Error("No <entry> found in feed.");
+
+  let entry = entries[0];
+  if (TARGET_VIDEO_ID) {
+    const matched = entries.find((e) => e.includes(`<yt:videoId>${TARGET_VIDEO_ID}</yt:videoId>`));
+    if (matched) entry = matched;
+  }
 
   const idMatch = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
   const titleMatch = entry.match(/<title>([\s\S]*?)<\/title>/);
@@ -173,8 +192,8 @@ async function fetchViaFeed() {
 }
 
 async function main() {
-  if (!CHANNEL_ID) {
-    fail("YOUTUBE_CHANNEL_ID is required. Set it as an environment variable (GitHub Secret).");
+  if (!CHANNEL_ID && !TARGET_VIDEO_ID) {
+    fail("YOUTUBE_CHANNEL_ID or VIDEO_ID is required.");
   }
 
   let latest;

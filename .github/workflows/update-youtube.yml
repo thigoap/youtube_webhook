@@ -3,17 +3,14 @@ name: Update latest YouTube video
 on:
   # Manual trigger (also used by webhook relay)
   workflow_dispatch:
-  # Webhook-style trigger via GitHub API (repository_dispatch)
     inputs:
-    video_id:
-      description: 'YouTube Video ID'
-      required: true
-      type: string
+      video_id:
+        description: 'YouTube Video ID'
+        required: true
+        type: string
+  # Webhook-style trigger via GitHub API (repository_dispatch)
   repository_dispatch:
     types: [youtube_video_published]
-  # Polling fallback (in case webhook is not configured). Adjust as needed.
-  # schedule:
-  #  - cron: "0 */6 * * *"
 
 permissions:
   contents: write
@@ -43,7 +40,7 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
           YOUTUBE_CHANNEL_URL: ${{ secrets.YOUTUBE_CHANNEL_URL }}
-          VIDEO_ID: ${{ inputs.video_id }}
+          VIDEO_ID: ${{ inputs.video_id || github.event.client_payload.video_id }}
         run: node scripts/fetch-youtube.js
 
       - name: Commit and push if changed
