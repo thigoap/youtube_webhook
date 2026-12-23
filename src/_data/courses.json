@@ -1,0 +1,19 @@
+{
+  "sectionTitle": "Cursos",
+  "sectionSubtitle": "PLACEHOLDER: Aprenda no seu ritmo com conteúdos diretos ao ponto.",
+  "items": [
+    {
+      "id": "curso-dominacao-grafica",
+      "title": "Dominação Gráfica",
+      "description": "Chegou a hora de, finalmente, saber quando comprar e vender as suas criptomoedas. Com o treinamento online \"Dominação Gráfica\" você vai aprender como ter ganhos exponenciais no mercado cripto através dos gráficos, sem ter que passar horas na frente da tela.",
+      "image": "/assets/images/dominacao-grafica.png",
+      "imageAlt": "Capa do curso Dominação Gráfica",
+      "url": "https://hotmart.com/pt-br/marketplace/produtos/dominacaografica/F67877085Q",
+      "ctaLabel": "Saiba mais",
+      "price": "R$ 1597",
+      "status": "Ativo",
+      "statusTone": "accent",
+      "placeholder": true
+    }
+  ]
+}

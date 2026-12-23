@@ -1,0 +1,43 @@
+<header class="site-header" data-header>
+  <nav class="nav container" aria-label="Navegação principal">
+    <a class="brand" href="#inicio" aria-label="{{ profile.name }} - início">
+      <!-- <span class="brand-mark" aria-hidden="true">BP</span> -->
+      <span class="brand-name">{{ profile.name }}</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
+      <span class="nav-toggle-box" aria-hidden="true">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </span>
+      <span class="sr-only">Abrir menu</span>
+    </button>
+
+    <div class="nav-menu" id="nav-menu" data-nav-menu>
+      <ul class="nav-list">
+        {% for item in site.nav %}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ item.url }}" data-nav-link>{{ item.label }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <div class="nav-actions">
+        <ul class="socials socials--nav" aria-label="Redes sociais">
+          {% for social in profile.socials %}
+          <li>
+            <a class="social-link" href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.label }} (abre em nova aba)" title="{{ social.label }}">
+              {% set icon = social.id %}
+              {% include "partials/icon.njk" %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        <a class="btn btn-primary nav-cta" href="{{ profile.cta.url }}">
+          <span>{{ profile.cta.label }}</span>
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>

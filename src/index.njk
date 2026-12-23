@@ -1,0 +1,254 @@
+---
+layout: layouts/base.njk
+---
+{# ========================= HERO ========================= #}
+<section class="hero" id="inicio" aria-label="Introdução">
+  <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-profile">
+      <!-- <p class="eyebrow hero-eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span>{{ profile.locationLabel }}</span> 
+      </p>-->
+
+      <div class="portrait-wrap">
+        <div class="portrait-frame">
+          <img
+            class="portrait"
+            src="{{ profile.portrait.src }}"
+            alt="{{ profile.portrait.alt }}"
+            width="640"
+            height="800"
+            fetchpriority="high"
+            decoding="async">
+        </div>
+        <div class="portrait-badge" aria-hidden="true">
+          <span class="portrait-badge-dot"></span>
+          <span>CRYPTO / EDUCAÇÃO</span>
+        </div>
+      </div>
+
+      <p class="hero-kicker">Educador cripto</p>
+      <h1 class="hero-title">
+        <span class="hero-name">{{ profile.name }}</span>
+      </h1>
+      <p class="hero-tagline">{{ profile.tagline }}</p>
+      <p class="hero-bio">{{ profile.bio }}</p>
+
+      <div class="hero-socials">
+        <p class="hero-socials-label">Conecte-se</p>
+        <ul class="socials socials--hero" aria-label="Redes sociais de {{ profile.name }}">
+          {% for social in profile.socials %}
+          <li>
+            <a class="social-link social-link--labeled" href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.label }} (abre em nova aba)">
+              <span class="social-link-icon">
+                {% set icon = social.id %}
+                {% include "partials/icon.njk" %}
+              </span>
+              <span class="social-link-text">{{ social.label }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ profile.cta.url }}">
+          <span>{{ profile.cta.label }}</span>
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#videos">
+          <span>Ver último vídeo</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      {# ---------- Latest video ---------- #}
+      <section class="panel panel-video" id="videos" aria-labelledby="videos-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              <span>No YouTube</span>
+            </p>
+            <h2 class="panel-title" id="videos-title">Último vídeo</h2>
+          </div>
+          <a class="panel-link" href="{{ youtube.channelUrl }}" target="_blank" rel="noopener noreferrer">
+            <span>Ver canal</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-9 9M10 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <article class="video-card">
+          <a class="video-media" href="{{ youtube.latest.url }}" target="_blank" rel="noopener noreferrer" aria-label="Assistir no YouTube: {{ youtube.latest.title }} (abre em nova aba)">
+            <img
+              class="video-thumb"
+              src="{{ youtube.latest.thumbnail }}"
+              alt="Miniatura do vídeo: {{ youtube.latest.title }}"
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async">
+            <div class="video-overlay" aria-hidden="true">
+              <span class="play-button">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
+              </span>
+            </div>
+            <span class="video-badge">
+              <span class="video-badge-dot" aria-hidden="true"></span>
+              Novo no YouTube
+            </span>
+          </a>
+          <div class="video-body">
+            <div class="video-meta">
+              <span class="meta-pill">Vídeo</span>
+              <time class="video-date" datetime="{{ youtube.latest.publishedAt | dateIso }}">
+                {{ youtube.latest.publishedAt | datePtBr }}
+              </time>
+            </div>
+            <h3 class="video-title">
+              <a class="video-title-link" href="{{ youtube.latest.url }}" target="_blank" rel="noopener noreferrer">
+                {{ youtube.latest.title }}
+              </a>
+            </h3>
+            <p class="video-desc">{{ youtube.latest.description }}</p>
+            <div class="video-actions">
+              <a class="btn btn-primary btn-small" href="{{ youtube.latest.url }}" target="_blank" rel="noopener noreferrer">
+                <span>Assistir no YouTube</span>
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-9 9M10 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      {# ---------- Courses ---------- #}
+      <section class="panel anel-courses" id="cursos" aria-labelledby="cursos-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              <span>Aprenda com método</span>
+            </p>
+            <h2 class="panel-title" id="cursos-title">{{ courses.sectionTitle }}</h2>
+            <p class="panel-subtitle">{{ courses.sectionSubtitle }}</p>
+          </div>
+        </div>
+
+        <div class="courses-grid">
+          {% for course in courses.items %}
+          <article class="course-card">
+            <a class="course-media" href="{{ course.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ course.title }} - abrir página do curso (nova aba)" tabindex="-1">
+              <img
+                class="course-image"
+                src="{{ course.image }}"
+                alt="{{ course.imageAlt }}"
+                width="800"
+                height="500"
+                loading="lazy"
+                decoding="async">
+            </a>
+            <div class="course-body">
+              <div class="course-top">
+                <span class="status-pill status-pill--{{ course.statusTone or 'muted' }}">{{ course.status }}</span>
+                {% if course.price %}
+                <span class="course-price">{{ course.price }}</span>
+                {% endif %}
+              </div>
+              <h3 class="course-title">{{ course.title }}</h3>
+              <p class="course-desc">{{ course.description }}</p>
+              <div class="course-footer">
+                <a class="btn btn-outline btn-small" href="{{ course.url }}" target="_blank" rel="noopener noreferrer">
+                  <span>{{ course.ctaLabel }}</span>
+                  <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+{# ========================= PROJECTS ========================= #}
+<section class="section section-projects" id="projetos" aria-labelledby="projetos-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>Atuação</span>
+        </p>
+        <h2 class="section-title" id="projetos-title">{{ projects.sectionTitle }}</h2>
+        <p class="section-subtitle">{{ projects.sectionSubtitle }}</p>
+      </div>
+    </div>
+
+    <div class="projects-grid">
+      {% for project in projects.items %}
+      <article class="project-card">
+        <p class="project-eyebrow">{{ project.eyebrow }}</p>
+        <h3 class="project-title">{{ project.title }}</h3>
+        <p class="project-desc">{{ project.description }}</p>
+        <a class="card-link" href="{{ project.url }}"{% if project.url.indexOf('http') == 0 %} target="_blank" rel="noopener noreferrer"{% endif %}>
+          <span>{{ project.linkLabel }}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!--
+{# ========================= COMMUNITY ========================= #}
+<section class="section section-community" id="comunidade" aria-labelledby="comunidade-title">
+  <div class="container">
+    <div class="community-card">
+      <div class="community-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>Faça parte</span>
+        </p>
+        <h2 class="section-title" id="comunidade-title">{{ community.headline }}</h2>
+        <p class="section-subtitle community-desc">{{ community.description }}</p>
+        <div class="community-actions">
+          <a class="btn btn-primary" href="{{ community.primaryCta.url }}" target="_blank" rel="noopener noreferrer">
+            <span>{{ community.primaryCta.label }}</span>
+            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="{{ community.secondaryCta.url }}" target="_blank" rel="noopener noreferrer">
+            <span>{{ community.secondaryCta.label }}</span>
+          </a>
+        </div>
+        <p class="data-note">
+          <span class="data-note-mark" aria-hidden="true">*</span>
+          Links de comunidade de exemplo (placeholder).
+        </p>
+      </div>
+      <div class="community-channels" aria-label="Canais">
+        <p class="community-channels-label">Canais oficiais</p>
+        <ul class="channel-list">
+          {% for social in profile.socials %}
+          <li>
+            <a class="channel-link" href="{{ social.url }}" target="_blank" rel="noopener noreferrer">
+              <span class="channel-icon">
+                {% set icon = social.id %}
+                {% include "partials/icon.njk" %}
+              </span>
+              <span class="channel-name">{{ social.label }}</span>
+              <span class="channel-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+-->

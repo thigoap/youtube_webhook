@@ -1,0 +1,13 @@
+{
+  "_placeholderNote": "Este arquivo é atualizado automaticamente pelo script scripts/fetch-youtube.js (YouTube Data API/RSS). Não edite manualmente em produção.",
+  "channelUrl": "https://www.youtube.com/@pullulla",
+  "latest": {
+    "videoId": "jUFBa7ypuWk",
+    "title": "Móveis Coloniais de Acaju - Menina Moça - Clube de Regatas Tietê 18/08/12",
+    "description": "",
+    "thumbnail": "https://i.ytimg.com/vi/jUFBa7ypuWk/sddefault.jpg",
+    "thumbnailIsPlaceholder": false,
+    "url": "https://www.youtube.com/watch?v=jUFBa7ypuWk",
+    "publishedAt": "2012-08-20T01:25:59Z"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Bernardo Pascowitch",
+  "tagline": "PLACEHOLDER: Educação cripto com clareza, estratégia e responsabilidade.",
+  "bio": "PLACEHOLDER: Bernardo Pascowitch é criador de conteúdo e educador no mercado de criptomoedas. Aqui você encontra análises, conteúdos práticos e cursos para entender o ecossistema cripto com segurança.",
+  "locationLabel": "PLACEHOLDER: Brasil • Conteúdo em PT-BR",
+  "portrait": {
+    "src": "/assets/images/bernardo.png",
+    "alt": "Retrato de Bernardo Pascowitch"
+  },
+  "cta": {
+    "label": "Veja meus cursos",
+    "url": "#cursos"
+  },
+  "socials": [
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@bernardo-pascowitch"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/bernardopascowitch"
+    },
+    {
+      "id": "x",
+      "label": "X (Twitter)",
+      "url": "https://x.com/bpascowitch"
+    },
+    {
+      "id": "telegram",
+      "label": "Telegram",
+      "url": "https://t.me/criptobernardo"
+    }
+  ]
+}

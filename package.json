@@ -1,0 +1,17 @@
+{
+  "name": "bernardo-paskowitch-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page estática de Bernardo Paskowitch (crypto influencer) construída com Eleventy.",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "fetch:youtube": "node scripts/fetch-youtube.js"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

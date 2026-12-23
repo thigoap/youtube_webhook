@@ -1,0 +1,53 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="#inicio" aria-label="{{ profile.name }} - início">
+        <!-- <span class="brand-mark" aria-hidden="true">BP</span> -->
+        <span class="brand-name">{{ profile.name }}</span>
+      </a>
+      <p class="footer-tagline">{{ profile.tagline }}</p>
+      <ul class="socials socials--footer" aria-label="Redes sociais">
+        {% for social in profile.socials %}
+        <li>
+          <a class="social-link" href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.label }} (abre em nova aba)" title="{{ social.label }}">
+            {% set icon = social.id %}
+            {% include "partials/icon.njk" %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="footer-nav-wrap">
+      <p class="footer-label">Navegação</p>
+      <ul class="footer-nav">
+        {% for item in site.nav %}
+        <li><a class="footer-link" href="{{ item.url }}">{{ item.label }}</a></li>
+        {% endfor %}
+        <li><a class="footer-link" href="#cursos">Cursos</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <p class="footer-label">Acompanhe</p>
+      <p class="footer-note">Conteúdo sobre cripto, mercado e educação financeira em PT-BR.</p>
+      <a class="footer-cta-link" href="{{ profile.cta.url }}">
+        <span>{{ profile.cta.label }}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <div class="disclaimer" role="note" aria-label="{{ site.footer.disclaimerLabel }}">
+      <p class="disclaimer-label">
+        <span class="disclaimer-dot" aria-hidden="true"></span>
+        {{ site.footer.disclaimerLabel }}
+      </p>
+      <p class="disclaimer-text">{{ site.footer.disclaimer }}</p>
+    </div>
+    <div class="footer-meta">
+      <p class="copyright">&copy; {% year %} {{ site.footer.copyrightName }}. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,38 @@
+{
+  "sectionTitle": "Projetos e Parcerias",
+  "sectionSubtitle": "PLACEHOLDER: Iniciativas e frentes onde Bernardo atua no ecossistema cripto.",
+  "items": [
+    {
+      "id": "projeto-telegram",
+      "eyebrow": "Grupo gratuito",
+      "title": "Telegram",
+      "description": "Entre no grupo gratuito e receba análises diárias de criptomoedas.",
+      "url": "https://t.me/criptobernardo",
+      "linkLabel": "Entrar no grupo"
+    },
+    {
+      "id": "projeto-copy",
+      "eyebrow": "Educação",
+      "title": "NOVO Projeto",
+      "description": "Você será redirecionado para um grupo no whatsapp com informações sobre o meu novo projeto. Primeiras vagas gratuitas.",
+      "url": "https://api.whatsapp.com/send/?phone=5511978658612&text=Ol%C3%A1%21+Quero+mais+informa%C3%A7%C3%B5es+sobre+o+novo+projeto+do+Bernardo&type=phone_number&app_absent=0",
+      "linkLabel": "Saiba mais"
+    },
+    {
+      "id": "parceria-quantfury",
+      "eyebrow": "Parceria",
+      "title": "Parceria Quantfury",
+      "description": "Abra conta na Quantfury usando o código BERNARDO e ganhe até R$ 1.250,00 em bitcoin de recompensa.",
+      "url": "https://quantfury.com/bernardo/?utm_source=sitebernardo",
+      "linkLabel": "Abrir conta"
+    },
+    {
+      "id": "parceria-kast",
+      "eyebrow": "Parceria",
+      "title": "Parceria Kast",
+      "description": "Peça seu cartão Kast com desconto, ganhe bônus e use suas criptomoedas.",
+      "url": "https://kastfinance.app.link/78NJ8388?utm_source=sitebernardok",
+      "linkLabel": "Pedir cartão"
+    }
+  ]
+}

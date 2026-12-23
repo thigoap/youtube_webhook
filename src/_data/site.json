@@ -1,0 +1,21 @@
+{
+  "lang": "pt-BR",
+  "title": "Bernardo Pascowitch | Cripto, educação e estratégia",
+  "description": "PLACEHOLDER: Site oficial de Bernardo Pascowitch. Conteúdos sobre criptomoedas, vídeos e cursos para você navegar no mercado com mais clareza.",
+  "url": "https://PLACEHOLDER-seu-dominio.com",
+  "ogImage": "/assets/images/og-placeholder.svg",
+  "brand": {
+    "name": "Bernardo Pascowitch",
+    "shortName": "BP"
+  },
+  "nav": [
+    { "label": "Início", "url": "#inicio" },
+    { "label": "Projetos", "url": "#projetos" },
+    { "label": "Últimos vídeos", "url": "#videos" }
+  ],
+  "footer": {
+    "copyrightName": "Bernardo Pascowitch",
+    "disclaimer": "Investimentos em criptomoedas envolvem riscos significativos. O conteúdo fornecido neste site tem fins exclusivamente educacionais e informativos e não deve ser considerado como orientação financeira.",
+    "disclaimerLabel": "Aviso de risco"
+  }
+}
