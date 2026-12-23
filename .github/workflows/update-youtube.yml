@@ -1,0 +1,59 @@
+name: Update latest YouTube video
+
+on:
+  # Manual trigger (also used by webhook relay)
+  workflow_dispatch:
+  # Webhook-style trigger via GitHub API (repository_dispatch)
+    inputs:
+    video_id:
+      description: 'YouTube Video ID'
+      required: true
+      type: string
+  repository_dispatch:
+    types: [youtube_video_published]
+  # Polling fallback (in case webhook is not configured). Adjust as needed.
+  # schedule:
+  #  - cron: "0 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-youtube
+  cancel-in-progress: false
+
+jobs:
+  update-youtube-data:
+    name: Fetch latest video and update data
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Fetch latest YouTube video
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          YOUTUBE_CHANNEL_URL: ${{ secrets.YOUTUBE_CHANNEL_URL }}
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: node scripts/fetch-youtube.js
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- src/_data/youtube.json; then
+            echo "No YouTube data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/_data/youtube.json
+          git commit -m "chore(content): update latest YouTube video"
+          git push
